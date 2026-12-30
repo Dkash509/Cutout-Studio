@@ -5,3 +5,7 @@ models/
 *.onnx
 __pycache__/
 api/
+app.py
+processor.py
+requirements.txt
+run.bat
