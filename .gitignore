@@ -1,0 +1,36 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Local runtime
+uploads/
+outputs/
+models/
+*.onnx
+
+# Large ProRes sources (use hero-after.webm in repo; keep .mov locally)
+static/videos/*.mov
+
+# Env & secrets
+.env
+.env.*
+*.pem
+credentials.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Logs
+*.log
