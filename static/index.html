@@ -1368,6 +1368,10 @@
       setDockPreview(active ? active.dataset.preset : "best");
     });
 
+    function isVercelDemoHost() {
+      const host = window.location.hostname;
+      return host.endsWith(".vercel.app") || host === "cutout-studio.vercel.app";
+    }
     async function checkStatus() {
       const badge = $("statusBadge");
       const text = $("statusText");
@@ -1375,6 +1379,14 @@
         badge.className = "engine-pill warn";
         text.textContent = "Wrong URL";
         showError("You opened index.html directly. Open http://127.0.0.1:8765 or double-click run.bat.");
+        return;
+      }
+      if (isVercelDemoHost()) {
+        badge.className = "engine-pill warn";
+        text.textContent = "Demo site";
+        showError(
+          "This Vercel deploy is the UI only. Video processing needs the local app: clone the repo, install requirements.txt, and run run.bat on your PC."
+        );
         return;
       }
       try {

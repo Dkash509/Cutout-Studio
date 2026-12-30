@@ -1,0 +1,7 @@
+.venv/
+uploads/
+outputs/
+models/
+*.onnx
+__pycache__/
+api/

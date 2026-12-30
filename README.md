@@ -28,6 +28,6 @@ Push this folder to your own GitHub repo. Commits should be made on your machine
 
 ## Vercel
 
-This repo includes a `vercel.json` entry point for deployment experiments. **Full background removal will not behave like the local app on Vercel’s serverless limits** (short timeouts, small disk, no guaranteed FFmpeg/model cache). Use Vercel mainly to host the site shell; use **local `run.bat`** for real processing.
+Vercel deploys the **static site only** (`vercel.json` rewrites to `static/index.html`). Python dependencies (ONNX, rembg, OpenCV) are too large for Vercel serverless (500 MB cap).
 
-To connect Vercel: import the GitHub repo in the [Vercel dashboard](https://vercel.com/new), leave the root as `.`, and deploy. If the Python bundle is too large, keep using the local server for processing.
+Import the repo in the [Vercel dashboard](https://vercel.com/new) and deploy. Visitors see the UI and demos; **Remove Background** works only when you run **`run.bat`** locally with the full Python stack.
