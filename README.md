@@ -30,10 +30,10 @@ The Vercel site is the live UI and demo. Real cutouts run on your computer, beca
 
 ## Windows app
 
-1. Download `Cutout-Studio-Windows.zip` from [Releases](https://github.com/Dkash509/Cutout-Studio/releases) when it is published.
+1. Download `Cutout-Studio-Windows.zip` from [Releases](https://github.com/Dkash509/Cutout-Studio/releases).
 2. Unzip it.
 3. Double-click `CutoutStudio.exe`.
-4. The studio opens in your browser. Keep the app window open while you work.
+4. The studio opens in its own window. Keep the Cutout Studio console open while you work.
 
 No Python install is needed for the Windows app. The first AI cutout may download a model onto your PC.
 
