@@ -11,7 +11,9 @@ import numpy as np
 import onnxruntime as ort
 import requests
 
-BASE_DIR = Path(__file__).resolve().parent
+from paths import app_dir
+
+BASE_DIR = app_dir()
 MODELS_DIR = BASE_DIR / "models"
 RVM_MODEL_NAME = "rvm_mobilenetv3_fp32.onnx"
 RVM_MODEL_PATH = MODELS_DIR / RVM_MODEL_NAME

@@ -9,12 +9,13 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
+from paths import app_dir, resource_dir
 from processor import REMBG_MODES, RVM_MODEL_PATH, RVM_RESNET_PATH, get_ffmpeg_exe, process_video
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = app_dir()
 UPLOAD_DIR = BASE_DIR / "uploads"
 OUTPUT_DIR = BASE_DIR / "outputs"
-STATIC_DIR = BASE_DIR / "static"
+STATIC_DIR = resource_dir() / "static"
 
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)

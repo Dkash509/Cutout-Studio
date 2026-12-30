@@ -8,6 +8,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      var host = location.hostname;
+      var vercel = host.endsWith(".vercel.app");
+      if (!vercel && location.protocol !== "file:") document.documentElement.classList.add("desktop-app");
+    })();
+  </script>
   <style>
     :root {
       --bg: #ffffff;
@@ -650,9 +657,135 @@
       .seg.seg-3 { grid-template-columns: 1fr; }
       .banner { font-size: 0.68rem; padding-right: 40px; }
     }
+
+    .app-titlebar, .studio-side, .center-empty, .studio-right > h2, .studio-right > .hint-lead { display: none; }
+    .studio-shell { display: flex; flex-direction: column; }
+    .studio-center, .studio-right { display: contents; }
+    .preset-strip { order: 1; }
+    .dropzone { order: 2; }
+    .file-card { order: 3; }
+    .controls-grid { order: 4; }
+    #chromaPanel { order: 5; }
+    #mp4Panel { order: 6; }
+    .sliders-panel { order: 7; }
+    .actions { order: 8; }
+    .error-box { order: 9; }
+    .result-card { order: 10; }
+    html.desktop-app, html.desktop-app body { height: 100%; overflow: hidden; }
+    html.desktop-app body { background: var(--cream); }
+    html.desktop-app .scroll-track,
+    html.desktop-app .banner,
+    html.desktop-app .nav,
+    html.desktop-app .hero,
+    html.desktop-app .ticker,
+    html.desktop-app #dock,
+    html.desktop-app #features,
+    html.desktop-app #workflow,
+    html.desktop-app #faq,
+    html.desktop-app footer,
+    html.desktop-app .section-head,
+    html.desktop-app .preset-strip { display: none !important; }
+    html.desktop-app main { height: 100%; }
+    html.desktop-app #studio {
+      height: 100%;
+      padding: 0;
+      background: var(--cream);
+    }
+    html.desktop-app .studio-wrap { max-width: none; padding: 0; height: 100%; }
+    html.desktop-app .app-titlebar {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 52px; padding: 0 16px;
+      background: var(--mint); border-bottom: 1px solid var(--ink);
+    }
+    html.desktop-app .app-titlebar strong {
+      font-size: 0.95rem; font-weight: 900; letter-spacing: -0.03em; text-transform: uppercase;
+    }
+    html.desktop-app .studio-shell {
+      height: calc(100% - 52px);
+      border: 0; border-radius: 0; box-shadow: none; padding: 0;
+      display: grid; grid-template-columns: 240px minmax(0, 1fr) 360px;
+      background: var(--cream);
+    }
+    html.desktop-app .studio-center,
+    html.desktop-app .studio-right { display: flex; }
+    html.desktop-app .studio-right > h2,
+    html.desktop-app .studio-right > .hint-lead,
+    html.desktop-app .center-empty { display: block; }
+    html.desktop-app .center-empty { display: grid; }
+    html.desktop-app body.has-file .center-empty { display: none; }
+    html.desktop-app .studio-side {
+      display: flex; flex-direction: column; gap: 8px;
+      padding: 18px 14px; background: #fff;
+      border-right: 1px solid var(--ink); overflow: auto;
+    }
+    html.desktop-app .studio-side-brand {
+      font-weight: 900; font-size: 1.05rem; letter-spacing: -0.04em;
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    html.desktop-app .studio-side-label {
+      margin: 10px 4px 4px; font-size: 0.68rem; font-weight: 800;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted);
+    }
+    html.desktop-app .studio-nav-item {
+      width: 100%; text-align: left; border-radius: 14px;
+      padding: 12px 12px; box-shadow: none;
+    }
+    html.desktop-app .studio-nav-item strong { display: block; font-size: 0.86rem; }
+    html.desktop-app .studio-nav-item span { display: block; font-size: 0.72rem; font-weight: 600; color: var(--ink-soft); }
+    html.desktop-app .studio-side-foot {
+      margin-top: auto; padding: 12px; border: 1px solid var(--ink);
+      border-radius: 14px; background: var(--lime); font-size: 0.75rem; font-weight: 700;
+    }
+    html.desktop-app .studio-center {
+      padding: 18px; overflow: auto; background: var(--lavender);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    html.desktop-app .studio-right {
+      padding: 18px 18px 88px; overflow: auto; background: #fff;
+      border-left: 1px solid var(--ink);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    html.desktop-app .studio-right h2 {
+      margin: 0; font-size: 1.35rem; font-weight: 900;
+      letter-spacing: -0.04em; text-transform: uppercase; line-height: 0.95;
+    }
+    html.desktop-app .studio-right .hint-lead { margin: 0; font-size: 0.84rem; font-weight: 600; color: var(--ink-soft); }
+    html.desktop-app .controls-grid,
+    html.desktop-app .sliders-panel,
+    html.desktop-app .mp4-panel { grid-template-columns: 1fr; }
+    html.desktop-app .file-card, html.desktop-app .result-card { background: #fff; }
+    html.desktop-app .file-thumb { width: 100%; height: min(42vh, 360px); object-fit: contain; background: #111; }
+    html.desktop-app .file-left { width: 100%; flex-direction: column; align-items: stretch; }
+    html.desktop-app .preview-stage { min-height: 280px; }
+    html.desktop-app .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+    html.desktop-app .swatch { width: 100%; aspect-ratio: 1; height: auto; border-radius: 12px; }
+    html.desktop-app .center-empty {
+      flex: 1; min-height: 280px; display: grid; place-items: center; text-align: center;
+      border: 1px solid var(--ink); border-radius: 20px; background: #fff; box-shadow: var(--shadow-lg);
+      padding: 24px;
+    }
+    html.desktop-app .center-empty strong { display: block; font-size: 1.4rem; font-weight: 900; text-transform: uppercase; }
+    html.desktop-app body.has-file .center-empty, html.desktop-app .result-card.show ~ .center-empty { display: none; }
+    html.desktop-app .actions {
+      position: sticky; bottom: 0; margin: 0 -18px -88px; padding: 12px 18px 18px;
+      background: #fff; border-top: 1px solid var(--ink);
+    }
+    html.desktop-app .actions .btn { width: 100%; }
+    @media (max-width: 980px) {
+      html.desktop-app, html.desktop-app body { overflow: auto; height: auto; }
+      html.desktop-app .studio-shell { height: auto; grid-template-columns: 1fr; }
+      html.desktop-app .studio-side, html.desktop-app .studio-right { border: 0; border-bottom: 1px solid var(--ink); }
+    }
   </style>
 </head>
 <body>
+  <div class="app-titlebar">
+    <strong>Cutout Studio</strong>
+    <div class="engine-pill" id="statusBadgeApp">
+      <span class="engine-dot"></span>
+      <span id="statusTextApp">Checking engine...</span>
+    </div>
+  </div>
   <div class="scroll-track"><div class="scroll-fill" id="scrollFill"></div></div>
 
   <div class="banner" id="announceBar">
@@ -740,13 +873,25 @@
     </div>
 
     <section id="studio" class="section section-yellow">
-      <div class="wrap">
+      <div class="wrap studio-wrap">
         <div class="section-head">
           <h2>Upload your video</h2>
           <p>Drag, drop, cut. No account, no watermark, no cloud hop.</p>
         </div>
 
-        <div class="studio-shell">
+        <div class="studio-shell studio-app">
+          <aside class="studio-side">
+            <div class="studio-side-brand">Cutout Studio</div>
+            <div class="studio-side-label">File processing</div>
+            <button type="button" class="studio-nav-item preset-chip active" data-preset="best"><strong>Cutout Video</strong><span>Best overall. Hair, products, everyday clips.</span></button>
+            <button type="button" class="studio-nav-item preset-chip" data-preset="people_fast"><strong>Fast People</strong><span>Quick matting when the subject is a person.</span></button>
+            <button type="button" class="studio-nav-item preset-chip" data-preset="studio"><strong>Studio Sharp</strong><span>Cleaner edges, slower on CPU.</span></button>
+            <button type="button" class="studio-nav-item preset-chip" data-preset="products"><strong>Products</strong><span>Objects, animals, tabletop shots.</span></button>
+            <button type="button" class="studio-nav-item preset-chip" data-preset="chroma"><strong>Green Screen</strong><span>Real-time key with spill cleanup.</span></button>
+            <div class="studio-side-foot">Local engine. Nothing leaves this computer.</div>
+          </aside>
+
+          <div class="studio-center">
           <div class="preset-strip">
             <span class="preset-label">Quick Presets</span>
             <button type="button" class="preset-chip active" data-preset="best">Best Overall</button>
@@ -756,10 +901,11 @@
             <button type="button" class="preset-chip" data-preset="chroma">Green Screen</button>
           </div>
 
-          <div class="dropzone" id="dropzone">
-            <strong>Drop your video here, or click to browse</strong>
-            <span>Supports MP4, MOV, MKV, WebM, and AVI</span>
-            <input type="file" id="fileInput" accept="video/*" class="hidden" />
+          <div class="center-empty">
+            <div>
+              <strong>Preview</strong>
+              <p>Drop a clip on the right. The original and the cutout show up here.</p>
+            </div>
           </div>
 
           <div class="file-card" id="fileCard">
@@ -771,6 +917,35 @@
               </div>
             </div>
             <button type="button" class="btn btn-soft" id="clearFileBtn">Change video</button>
+          </div>
+
+          <div class="result-card" id="resultCard">
+            <div class="result-head">
+              <div>
+                <strong>Export ready</strong>
+                <div class="hint" id="resultMeta" style="margin-top:2px;"></div>
+              </div>
+              <a class="btn btn-primary" id="downloadLink" download>Download File</a>
+            </div>
+            <div class="bg-switcher" id="bgSwitcher">
+              <span class="preset-label">Inspect on</span>
+              <button type="button" class="bg-dot active" data-stage="checker">Checker</button>
+              <button type="button" class="bg-dot" data-stage="dark">Dark</button>
+              <button type="button" class="bg-dot" data-stage="green">Green</button>
+              <button type="button" class="bg-dot" data-stage="white">White</button>
+            </div>
+            <div class="preview-stage" id="previewStage"></div>
+            <div class="hint" id="movNote"></div>
+          </div>
+          </div>
+
+          <div class="studio-right">
+          <h2>Remove video background</h2>
+          <p class="hint-lead">Select a clip, pick a cut, then hit go.</p>
+          <div class="dropzone" id="dropzone">
+            <strong>Select video file</strong>
+            <span>Drop an MP4, MOV, MKV, WebM, or AVI here, or click to browse</span>
+            <input type="file" id="fileInput" accept="video/*" class="hidden" />
           </div>
 
           <div class="controls-grid">
@@ -844,6 +1019,14 @@
                 <div class="swatch" style="background:#0047ff" data-color="#0047ff" title="Blue screen"></div>
                 <div class="swatch" style="background:#111111" data-color="#111111" title="Black"></div>
                 <div class="swatch" style="background:#ffffff" data-color="#ffffff" title="White"></div>
+                <div class="swatch" style="background:#fde68a" data-color="#fde68a" title="Yellow"></div>
+                <div class="swatch" style="background:#f9a8d4" data-color="#f9a8d4" title="Pink"></div>
+                <div class="swatch" style="background:#c4b5fd" data-color="#c4b5fd" title="Lavender"></div>
+                <div class="swatch" style="background:#a8e6cf" data-color="#a8e6cf" title="Mint"></div>
+                <div class="swatch" style="background:#93c5fd" data-color="#93c5fd" title="Sky"></div>
+                <div class="swatch" style="background:#fb7185" data-color="#fb7185" title="Coral"></div>
+                <div class="swatch" style="background:#fdba74" data-color="#fdba74" title="Peach"></div>
+                <div class="swatch" style="background:#1a1a2e" data-color="#1a1a2e" title="Ink"></div>
                 <input type="color" id="bgColorInput" value="#00ff00" title="Pick custom color" />
               </div>
             </div>
@@ -899,24 +1082,6 @@
             <button type="button" class="btn btn-primary" id="startBtn" disabled>Remove Background</button>
           </div>
           <div class="error-box hidden" id="errorBox"></div>
-
-          <div class="result-card" id="resultCard">
-            <div class="result-head">
-              <div>
-                <strong>Export ready</strong>
-                <div class="hint" id="resultMeta" style="margin-top:2px;"></div>
-              </div>
-              <a class="btn btn-primary" id="downloadLink" download>Download File</a>
-            </div>
-            <div class="bg-switcher" id="bgSwitcher">
-              <span class="preset-label">Inspect on</span>
-              <button type="button" class="bg-dot active" data-stage="checker">Checker</button>
-              <button type="button" class="bg-dot" data-stage="dark">Dark</button>
-              <button type="button" class="bg-dot" data-stage="green">Green</button>
-              <button type="button" class="bg-dot" data-stage="white">White</button>
-            </div>
-            <div class="preview-stage" id="previewStage"></div>
-            <div class="hint" id="movNote"></div>
           </div>
         </div>
       </div>
@@ -1375,17 +1540,25 @@
     async function checkStatus() {
       const badge = $("statusBadge");
       const text = $("statusText");
+      const badgeApp = $("statusBadgeApp");
+      const textApp = $("statusTextApp");
+      function setEngine(cls, label) {
+        badge.className = "engine-pill" + (cls ? " " + cls : "");
+        text.textContent = label;
+        if (badgeApp && textApp) {
+          badgeApp.className = "engine-pill" + (cls ? " " + cls : "");
+          textApp.textContent = label;
+        }
+      }
       if (window.location.protocol === "file:") {
-        badge.className = "engine-pill warn";
-        text.textContent = "Wrong URL";
-        showError("You opened index.html directly. Open http://127.0.0.1:8765 or double-click run.bat.");
+        setEngine("warn", "Wrong URL");
+        showError("You opened index.html directly. Double-click CutoutStudio.exe or run.bat.");
         return;
       }
       if (isVercelDemoHost()) {
-        badge.className = "engine-pill warn";
-        text.textContent = "Demo site";
+        setEngine("warn", "Demo site");
         showError(
-          "This Vercel deploy is the UI only. Video processing needs the local app: clone the repo, install requirements.txt, and run run.bat on your PC."
+          "This Vercel deploy is the UI only. Download the Windows app from GitHub Releases, or run the source locally with run.bat."
         );
         return;
       }
@@ -1393,16 +1566,13 @@
         const res = await fetch("/api/status");
         const data = await res.json();
         if (data.ffmpeg) {
-          badge.className = "engine-pill ready";
-          text.textContent = "Local engine ready";
+          setEngine("ready", "Local engine ready");
         } else {
-          badge.className = "engine-pill warn";
-          text.textContent = "FFmpeg missing";
+          setEngine("warn", "FFmpeg missing");
         }
       } catch {
-        badge.className = "engine-pill warn";
-        text.textContent = "Server offline";
-        showError("Cannot reach the local server. Run run.bat and reload http://127.0.0.1:8765.");
+        setEngine("warn", "Server offline");
+        showError("Cannot reach the local server. Double-click CutoutStudio.exe or run.bat, then reload this page.");
       }
     }
     checkStatus();
@@ -1424,6 +1594,7 @@
       selectedFile = null;
       fileInput.value = "";
       $("fileCard").classList.remove("show");
+      document.body.classList.remove("has-file");
       dropzone.classList.remove("hidden");
       $("startBtn").disabled = true;
     });
@@ -1441,6 +1612,7 @@
         $("fileMeta").textContent = `${thumb.videoWidth}x${thumb.videoHeight}  ${dur}  (${mb} MB)`;
       };
       $("fileCard").classList.add("show");
+      document.body.classList.add("has-file");
       dropzone.classList.add("hidden");
       $("startBtn").disabled = false;
       $("errorBox").classList.add("hidden");
