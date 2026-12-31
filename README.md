@@ -8,15 +8,9 @@ Cutout Studio is a local video background remover. Drop a clip, keep the subject
 
 The Vercel site is the live UI and demo. Real cutouts run on your computer, because the models and FFmpeg are too heavy for Vercel’s serverless limit.
 
-## Screenshots
-
-![Hero with before and after compare](docs/screenshots/hero.png)
+## Screenshot
 
 ![Upload studio](docs/screenshots/studio.png)
-
-![Pick a cut dock](docs/screenshots/dock.png)
-
-![Features and three steps](docs/screenshots/features.png)
 
 ## What it does
 

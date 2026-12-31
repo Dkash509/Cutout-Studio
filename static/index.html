@@ -480,6 +480,7 @@
       background: var(--danger-soft); color: var(--danger); font-size: 0.88rem; font-weight: 600;
       border: 1px solid var(--danger);
     }
+    .error-box a { color: var(--ink); font-weight: 800; }
 
     .dock-layout {
       display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; align-items: start;
@@ -808,7 +809,7 @@
           <span class="engine-dot"></span>
           <span id="statusText">Checking engine...</span>
         </div>
-        <a href="#studio" class="btn btn-primary">Open studio</a>
+        <a href="#studio" class="btn btn-primary" id="navCta">Open studio</a>
         <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
       </div>
     </div>
@@ -1533,9 +1534,17 @@
       setDockPreview(active ? active.dataset.preset : "best");
     });
 
+    const SOURCE_URL = "https://github.com/Dkash509/Cutout-Studio";
     function isVercelDemoHost() {
       const host = window.location.hostname;
       return host.endsWith(".vercel.app") || host === "cutout-studio.vercel.app";
+    }
+    if (isVercelDemoHost()) {
+      const cta = $("navCta");
+      cta.textContent = "Get source";
+      cta.href = SOURCE_URL;
+      cta.target = "_blank";
+      cta.rel = "noopener noreferrer";
     }
     async function checkStatus() {
       const badge = $("statusBadge");
@@ -1558,7 +1567,8 @@
       if (isVercelDemoHost()) {
         setEngine("warn", "Demo site");
         showError(
-          "This Vercel deploy is the UI only. Download the Windows app from GitHub Releases, or run the source locally with run.bat."
+          "",
+          'This Vercel deploy is the UI only. <a href="https://github.com/Dkash509/Cutout-Studio" target="_blank" rel="noopener noreferrer">Get the source on GitHub</a>.'
         );
         return;
       }
@@ -1756,9 +1766,11 @@
       }
     });
 
-    function showError(msg) {
-      $("errorBox").textContent = msg;
-      $("errorBox").classList.remove("hidden");
+    function showError(msg, html) {
+      const box = $("errorBox");
+      if (html) box.innerHTML = html;
+      else box.textContent = msg;
+      box.classList.remove("hidden");
     }
 
     function resetControls() {
