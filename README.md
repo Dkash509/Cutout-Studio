@@ -4,8 +4,6 @@ Cutout Studio is a local video background remover. Drop a clip, keep the subject
 
 **See it in action:** [https://cutout-studio-6c5d.vercel.app](https://cutout-studio-6c5d.vercel.app)
 
-**Download the source:** [Cutout-Studio-source.zip](Cutout-Studio-source.zip)
-
 **Download the Windows app:** [GitHub Releases](https://github.com/Dkash509/Cutout-Studio/releases)
 
 The Vercel site is the live UI and demo. Real cutouts run on your computer, because the models and FFmpeg are too heavy for Vercel’s serverless limit.
@@ -39,7 +37,11 @@ No Python install is needed for the Windows app. The first AI cutout may downloa
 
 ## Source code
 
-Download [Cutout-Studio-source.zip](Cutout-Studio-source.zip) from this repo, or use GitHub’s **Code → Download ZIP**.
+Use GitHub’s **Code → Download ZIP**, or clone the repo:
+
+```bash
+git clone https://github.com/Dkash509/Cutout-Studio.git
+```
 
 To run from source:
 
@@ -48,7 +50,7 @@ To run from source:
 
 ```bash
 python -m venv .venv
-.venv\Scripts\pip install -r requirements.txt
+.venv\\Scripts\\pip install -r requirements.txt
 ```
 
 3. Start the app with `run.bat`.
@@ -56,8 +58,12 @@ python -m venv .venv
 To rebuild the Windows app from source:
 
 ```bash
-.venv\Scripts\pip install -r requirements-build.txt
+.venv\\Scripts\\pip install -r requirements-build.txt
 build_windows.bat
 ```
 
 Models download on first use and stay on your machine.
+
+## License
+
+MIT
