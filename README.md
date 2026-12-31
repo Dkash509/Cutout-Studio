@@ -10,7 +10,7 @@ The Vercel site is the live UI and demo. Real cutouts run on your computer, beca
 
 ## Screenshot
 
-![Upload studio](docs/screenshots/studio.png)
+![Upload studio](docs/screenshots/studio-full.png)
 
 ## What it does
 
