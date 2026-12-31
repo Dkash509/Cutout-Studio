@@ -50,7 +50,7 @@ To run from source:
 
 ```bash
 python -m venv .venv
-.venv\\Scripts\\pip install -r requirements.txt
+.venv\Scripts\pip install -r requirements.txt
 ```
 
 3. Start the app with `run.bat`.
@@ -58,7 +58,7 @@ python -m venv .venv
 To rebuild the Windows app from source:
 
 ```bash
-.venv\\Scripts\\pip install -r requirements-build.txt
+.venv\Scripts\pip install -r requirements-build.txt
 build_windows.bat
 ```
 
